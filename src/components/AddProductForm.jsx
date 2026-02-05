@@ -14,7 +14,7 @@ const AddProductForm = () => {
       category: "",
       imageUrl: "",
       price: "",
-      available: "",
+      quantity: "",
     },
   });
 
@@ -84,7 +84,7 @@ const AddProductForm = () => {
           <div className="flex-1">
             <label className={labelClasses}>Quantity</label>
             <input
-              {...register("available", { required: true })}
+              {...register("quantity", { required: true })}
               type="number"
               className={inputClasses}
             />
