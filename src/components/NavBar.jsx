@@ -1,5 +1,5 @@
+import React from "react";
 import { useSelector, useDispatch } from "react-redux";
-
 const NavBar = () => {
   const carts = useSelector((state) => state.cart);
   const totalItems = carts.reduce((total, item) => total + item.quantity, 0);
@@ -13,13 +13,11 @@ const NavBar = () => {
         <a className="btn btn-ghost text-xl">SE Shopping Cart</a>
       </div>
       <div className="flex-none">
-        <div className="dropdown dropdown-end space-y-2">
+        <div className="dropdown dropdown-end space-x-2">
           <button onClick={() => handlePageChange("HOME")}>Home</button>
           <button
             onClick={() => handlePageChange("CART")}
-            tabIndex={0}
-            role="button"
-            className="btn btn-ghost btn-circle"
+            className="btn btn-ghost btn-circle "
           >
             <div className="indicator">
               <svg

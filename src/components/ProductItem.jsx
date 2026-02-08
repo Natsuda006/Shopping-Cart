@@ -1,9 +1,12 @@
+import React from "react";
 import { useDispatch } from "react-redux";
-import { addToCart } from "../redux/carts/actions";
-import { removeQuantity } from "../redux/products/actions";
+import { addToCart } from "../redux/carts/action";
+import { removeQuantity } from "../redux/products/action";
+
 const ProductItem = ({ product }) => {
   const dispatch = useDispatch();
   const handleAddToCart = () => {
+    console.log("add to cart ", product);
     dispatch(addToCart(product));
     dispatch(removeQuantity(product.id));
   };
@@ -55,4 +58,5 @@ const ProductItem = ({ product }) => {
     </div>
   );
 };
+
 export default ProductItem;

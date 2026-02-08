@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form";
 import { useDispatch } from "react-redux";
-import { addProduct } from "../redux/products/actions";
-const AddProductForm = () => {
+import { addProduct } from "../redux/products/action";
+const AddProductItem = () => {
   const dispatch = useDispatch();
   const {
     register,
@@ -24,13 +24,13 @@ const AddProductForm = () => {
   };
 
   const inputClasses =
-    "w-full bg-[#f3f4f6] border border-gray-200 rounded p-2 text-gray-800 focus:ring-1 focus:ring-indigo-500 outline-none text-sm";
-  const labelClasses = "block text-gray-500 text-xs mb-1 font-medium";
-  const errorClasses = "text-red-500 text-[10px] mt-1 flex items-center gap-1";
+    "w-full bg-[#3f3f3f] border-none rounded-md p-2.5 text-white focus:ring-2 focus:ring-[#6366f1] outline-none transition-all placeholder:text-gray-500";
+  const labelClasses = "block text-[#71717a] text-sm mb-1.5 font-medium";
+  const errorClasses = "text-red-400 text-xs mt-1 flex items-center gap-1";
 
   return (
-    <div className="bg-white rounded-lg p-6 shadow-xl w-full max-w-[320px] sticky top-20 border border-gray-100">
-      <h2 className="text-gray-400 text-lg font-bold text-center mb-6 uppercase tracking-tight">
+    <div className="bg-white rounded-xl p-6 shadow-xl sticky top-8">
+      <h2 className="text-[#94a3b8] text-lg font-bold text-center mb-6 uppercase tracking-wide">
         Add New Product
       </h2>
 
@@ -40,11 +40,12 @@ const AddProductForm = () => {
           <input
             {...register("title", { required: "กรุณาระบุชื่อสินค้า" })}
             type="text"
-            className={inputClasses}
+            placeholder="e.g. Gaming Mouse"
+            className={`${inputClasses} ${errors.title ? "ring-2 ring-red-400" : ""}`}
           />
           {errors.title && (
             <p className={errorClasses}>
-              <AlertCircle size={10} /> {errors.title.message}
+              <AlertCircle size={12} /> {errors.title.message}
             </p>
           )}
         </div>
@@ -53,39 +54,51 @@ const AddProductForm = () => {
           <label className={labelClasses}>Category</label>
           <select
             {...register("category", { required: "กรุณาเลือกหมวดหมู่" })}
-            className={inputClasses}
+            className={`${inputClasses} ${errors.category ? "ring-2 ring-red-400" : ""}`}
           >
             <option value="">Select a category</option>
             <option value="Electronics">Electronics</option>
-            <option value="Appliances">Appliances</option>
-            <option value="Footwear">Footwear</option>
+            <option value="Gadgets">Gadgets</option>
             <option value="Accessories">Accessories</option>
           </select>
+          {errors.category && (
+            <p className={errorClasses}>
+              <AlertCircle size={12} /> {errors.category.message}
+            </p>
+          )}
         </div>
 
         <div>
           <label className={labelClasses}>Image Url</label>
           <input
-            {...register("imageUrl", { required: "กรุณาระบุ URL" })}
+            {...register("imageUrl", { required: "กรุณาระบุ URL รูปภาพ" })}
             type="text"
-            className={inputClasses}
+            placeholder="https://..."
+            className={`${inputClasses} ${errors.imageUrl ? "ring-2 ring-red-400" : ""}`}
           />
+          {errors.imageUrl && (
+            <p className={errorClasses}>
+              <AlertCircle size={12} /> {errors.imageUrl.message}
+            </p>
+          )}
         </div>
 
-        <div className="flex gap-4">
-          <div className="flex-1">
+        <div className="grid grid-cols-2 gap-3">
+          <div>
             <label className={labelClasses}>Price</label>
             <input
-              {...register("price", { required: true })}
+              {...register("price", { required: true, min: 1 })}
               type="number"
+              placeholder="0"
               className={inputClasses}
             />
           </div>
-          <div className="flex-1">
+          <div>
             <label className={labelClasses}>Quantity</label>
             <input
-              {...register("quantity", { required: true })}
+              {...register("quantity", { required: true, min: 0 })}
               type="number"
+              placeholder="0"
               className={inputClasses}
             />
           </div>
@@ -93,7 +106,7 @@ const AddProductForm = () => {
 
         <button
           type="submit"
-          className="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium py-2.5 rounded transition-colors mt-4 shadow-md"
+          className="w-full bg-[#5850ec] hover:bg-[#4a41d4] text-white font-medium py-3 rounded-xl mt-2 transition-all active:scale-95 shadow-lg shadow-indigo-200"
         >
           Add Product
         </button>
@@ -101,5 +114,4 @@ const AddProductForm = () => {
     </div>
   );
 };
-
-export default AddProductForm;
+export default AddProductItem;

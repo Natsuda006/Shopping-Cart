@@ -1,105 +1,78 @@
 import React from "react";
-import { useSelector, useDispatch } from "react-redux";
+import { useSelector } from "react-redux";
 import CartItem from "../components/CartItem";
 import {
-  removeFromCart,
-  increaseQuantity,
-  decreaseQuantity,
-} from "../redux/carts/actions";
-
+  ShoppingCart,
+  User,
+  Home,
+  Package,
+  AlertCircle,
+  Plus,
+  Minus,
+  X,
+} from "lucide-react";
 const MyCart = () => {
-  const dispatch = useDispatch();
-
   const cartItems = useSelector((state) => state.cart);
-
-  // คำนวณราคารวม
   const subtotal = cartItems.reduce(
-    (acc, item) => acc + item.price * item.quantity,
-    0,
+    (sum, item) => sum + item.price * item.quantity,
+    0
   );
-  const shipping = 4.99;
+  const shipping = cartItems.length > 0 ? 4.99 : 0;
   const total = subtotal + shipping;
 
-  const updateQuantity = (id, change) => {
-    if (change === 1) {
-      dispatch(increaseQuantity(id));
-    } else if (change === -1) {
-      dispatch(decreaseQuantity(id));
-    }
-  };
-
-  const removeItem = (id) => {
-    dispatch(removeFromCart(id));
-  };
-
   return (
-    <div className="min-h-screen bg-base-300 p-4 md:p-10 font-sans">
-      <div className="max-w-7xl mx-auto">
-        <h1 className="text-3xl font-bold mb-6 text-base-content">
-          Shopping Cart
-        </h1>
+    <div className="max-w-[1200px] mx-auto py-12 px-6">
+      <h1 className="text-2xl font-medium text-white mb-8">Shopping Cart</h1>
 
-        <div className="flex flex-col lg:flex-row gap-8">
-          {/* Left Column: Cart Items */}
-          <div className="flex-1">
-            {cartItems.length > 0 ? (
-              cartItems.map((item) => (
-                <CartItem
-                  key={item.id}
-                  item={item}
-                  updateQuantity={updateQuantity}
-                  removeItem={removeItem}
-                />
-              ))
-            ) : (
-              <div className="alert alert-info">
-                <span>Your cart is empty.</span>
+      <div className="flex flex-col lg:flex-row gap-12">
+        {/* Cart Items List */}
+        <div className="flex-1 space-y-6">
+          {cartItems.length === 0 ? (
+            <div className="bg-[#242b35] p-12 rounded-xl text-center border border-slate-700">
+              <Package size={48} className="mx-auto text-slate-600 mb-4" />
+              <p className="text-slate-400 font-light text-lg">
+                Your cart is empty
+              </p>
+            </div>
+          ) : (
+            cartItems.map((item) => <CartItem item={item} />)
+          )}
+        </div>
+
+        {/* Order Summary */}
+        <aside className="lg:w-[350px]">
+          <div className="bg-white rounded-xl p-8 shadow-xl border border-gray-100">
+            <div className="space-y-4 mb-8">
+              <div className="flex justify-between text-gray-500 font-light">
+                <span>Subtotal</span>
+                <span className="text-gray-900 font-medium">
+                  ${subtotal.toFixed(2)}
+                </span>
               </div>
-            )}
-          </div>
-
-          {/* Right Column: Order Summary */}
-          <div className="lg:w-96">
-            <div className="card bg-base-100 shadow-xl">
-              <div className="card-body">
-                <h2 className="card-title mb-4">Summary</h2>
-
-                <div className="flex justify-between text-base-content/70 mb-2">
-                  <span>Subtotal</span>
-                  <span>${subtotal.toLocaleString()}</span>
-                </div>
-
-                {/* จุดที่ Error ของคุณเกิดแถวๆ นี้ (ลืมปิดแท็ก) */}
-                <div className="flex justify-between text-base-content/70 mb-4 pb-4 border-b border-base-200">
-                  <span>Shipping</span>
-                  <span>${shipping}</span>
-                </div>
-
-                <div className="flex justify-between items-start mb-1">
-                  <span className="font-bold text-lg">Total</span>
-                  <div className="text-right">
-                    <div className="font-bold text-lg">
-                      $
-                      {total.toLocaleString(undefined, {
-                        minimumFractionDigits: 2,
-                      })}{" "}
-                      USD
-                    </div>
-                    <span className="text-xs text-base-content/50">
-                      including VAT
-                    </span>
+              <div className="flex justify-between text-gray-500 font-light pb-4 border-b border-gray-100">
+                <span>Shipping</span>
+                <span className="text-gray-900 font-medium">
+                  ${shipping.toFixed(2)}
+                </span>
+              </div>
+              <div className="flex justify-between items-end pt-2">
+                <span className="text-gray-400 font-light text-lg">Total</span>
+                <div className="text-right">
+                  <div className="text-2xl font-bold text-indigo-400">
+                    ${total.toFixed(2)} USD
                   </div>
-                </div>
-
-                <div className="card-actions mt-6">
-                  <button className="btn btn-primary btn-block text-white text-lg">
-                    Check out
-                  </button>
+                  <div className="text-[10px] text-gray-400 font-light uppercase">
+                    including VAT
+                  </div>
                 </div>
               </div>
             </div>
+
+            <button className="w-full bg-[#4285f4] hover:bg-[#3b77db] text-white py-3 rounded-lg font-medium transition-colors shadow-md active:scale-[0.98]">
+              Check out
+            </button>
           </div>
-        </div>
+        </aside>
       </div>
     </div>
   );

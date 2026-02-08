@@ -1,6 +1,6 @@
 import { useState } from "react";
 import ProductItem from "../components/ProductItem";
-import AddProductForm from "../components/AddProductForm";
+import AddProductItem from "../components/AddProductItem";
 import { useSelector } from "react-redux";
 
 const Home = () => {
@@ -17,7 +17,7 @@ const Home = () => {
 
         {/* ส่วนแบบฟอร์ม Add Product */}
         <aside className="lg:w-[320px] flex-shrink-0">
-          <AddProductForm />
+          <AddProductItem/>
         </aside>
       </div>
     </div>
